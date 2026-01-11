@@ -4,6 +4,7 @@ import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import { env } from './config/env';
 import prisma from './config/database';
+import paymentRoutes from './routes/payment.routes';
 
 const app: Express = express();
 
@@ -15,8 +16,8 @@ app.use(express.urlencoded({ extended: true }));
 
 // Rate Limiting
 const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15 minutes
-  max: 100, // Limit each IP to 100 requests per windowMs
+  windowMs: 15 * 60 * 1000,
+  max: 100,
 });
 app.use(limiter);
 
@@ -25,10 +26,12 @@ app.get('/health', (req: Request, res: Response) => {
   res.status(200).json({ status: 'ok', timestamp: new Date() });
 });
 
-// Routes (Placeholder)
+// Routes
 app.get('/', (req: Request, res: Response) => {
   res.send('AgriConnect Africa API is running');
 });
+
+app.use('/api/payments', paymentRoutes);
 
 // Error Handling Middleware
 app.use((err: Error, req: Request, res: Response, next: NextFunction) => {

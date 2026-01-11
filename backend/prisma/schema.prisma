@@ -75,19 +75,23 @@ enum Category {
 }
 
 model Order {
-  id            String        @id @default(cuid())
-  orderNumber   String        @unique
-  buyer         User          @relation(fields: [buyerId], references: [id])
-  buyerId       String
-  items         OrderItem[]
-  totalAmount   Float
-  currency      String        @default("XAF")
-  status        OrderStatus   @default(PENDING)
-  paymentMethod PaymentMethod
-  paymentStatus PaymentStatus @default(PENDING)
-  delivery      Delivery?
-  createdAt     DateTime      @default(now())
-  updatedAt     DateTime      @updatedAt
+  id             String        @id @default(cuid())
+  orderNumber    String        @unique
+  buyer          User          @relation(fields: [buyerId], references: [id])
+  buyerId        String
+  items          OrderItem[]
+  totalAmount    Float
+  currency       String        @default("XAF")
+  status         OrderStatus   @default(PENDING)
+  paymentMethod  PaymentMethod
+  paymentStatus  PaymentStatus @default(PENDING)
+  transactionId  String?
+  transactionRef String?
+  paymentPhone   String?
+  paidAt         DateTime?
+  delivery       Delivery?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
 }
 
 model OrderItem {
