@@ -1,0 +1,298 @@
+### Variables
+@baseUrl = http://localhost:4000
+@accessToken = 
+@refreshToken = 
+
+### Health Check
+GET {{baseUrl}}/health
+
+### 1. Register - Farmer
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "farmer1@example.com",
+  "phone": "+237123456789",
+  "password": "Password123",
+  "name": "Jean Farmer",
+  "role": "FARMER",
+  "country": "Cameroon",
+  "locale": "fr"
+}
+
+### 2. Register - Buyer
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "buyer1@example.com",
+  "phone": "+237987654321",
+  "password": "Password123",
+  "name": "Marie Buyer",
+  "role": "BUYER",
+  "country": "Senegal",
+  "locale": "fr"
+}
+
+### 3. Register - Supplier
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "supplier1@example.com",
+  "phone": "+254712345678",
+  "password": "Password123",
+  "name": "John Supplier",
+  "role": "SUPPLIER",
+  "country": "Kenya",
+  "locale": "en"
+}
+
+### 4. Register - Delivery Partner
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "delivery1@example.com",
+  "phone": "+233201234567",
+  "password": "Password123",
+  "name": "Kwame Delivery",
+  "role": "DELIVERY_PARTNER",
+  "country": "Ghana",
+  "locale": "en"
+}
+
+### 5. Register - Admin
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "admin@agriconnect.com",
+  "phone": "+237111111111",
+  "password": "AdminPassword123",
+  "name": "Admin User",
+  "role": "ADMIN",
+  "country": "Cameroon",
+  "locale": "fr"
+}
+
+### 6. Login with Email
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "farmer1@example.com",
+  "password": "Password123"
+}
+
+### 7. Login with Phone
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "phone": "+237123456789",
+  "password": "Password123"
+}
+
+### 8. Login - Invalid Credentials (should fail)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "farmer1@example.com",
+  "password": "WrongPassword"
+}
+
+### 9. Get My Profile (Protected)
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{accessToken}}
+
+### 10. Update My Profile
+PUT {{baseUrl}}/auth/me
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "name": "Jean Updated Farmer",
+  "locale": "en",
+  "region": "Centre",
+  "avatar": "https://example.com/avatar.jpg"
+}
+
+### 11. Refresh Access Token
+POST {{baseUrl}}/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refreshToken}}"
+}
+
+### 12. Forgot Password
+POST {{baseUrl}}/auth/forgot-password
+Content-Type: application/json
+
+{
+  "email": "farmer1@example.com"
+}
+
+### 13. Reset Password
+POST {{baseUrl}}/auth/reset-password
+Content-Type: application/json
+
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "newPassword": "NewPassword123"
+}
+
+### 14. Logout
+POST {{baseUrl}}/auth/logout
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "refreshToken": "{{refreshToken}}"
+}
+
+### 15. Try to access protected route after logout (should fail)
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{accessToken}}
+
+### Test Rate Limiting - Login (5 attempts max in 15 min)
+# @name login1
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "wrong@example.com",
+  "password": "wrong"
+}
+
+###
+# @name login2
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "wrong@example.com",
+  "password": "wrong"
+}
+
+###
+# @name login3
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "wrong@example.com",
+  "password": "wrong"
+}
+
+###
+# @name login4
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "wrong@example.com",
+  "password": "wrong"
+}
+
+###
+# @name login5
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "wrong@example.com",
+  "password": "wrong"
+}
+
+###
+# @name login6 (should be rate limited)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "wrong@example.com",
+  "password": "wrong"
+}
+
+### Validation Tests
+
+### Test - Invalid Email Format
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "invalid-email",
+  "phone": "+237123456789",
+  "password": "Password123",
+  "name": "Test User",
+  "role": "FARMER",
+  "country": "Cameroon"
+}
+
+### Test - Weak Password
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "phone": "+237123456789",
+  "password": "weak",
+  "name": "Test User",
+  "role": "FARMER",
+  "country": "Cameroon"
+}
+
+### Test - Invalid Phone Format
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "phone": "invalid-phone",
+  "password": "Password123",
+  "name": "Test User",
+  "role": "FARMER",
+  "country": "Cameroon"
+}
+
+### Test - Invalid Role
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "phone": "+237123456789",
+  "password": "Password123",
+  "name": "Test User",
+  "role": "INVALID_ROLE",
+  "country": "Cameroon"
+}
+
+### Test - Duplicate Email (should fail)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "farmer1@example.com",
+  "phone": "+237999999999",
+  "password": "Password123",
+  "name": "Duplicate Test",
+  "role": "FARMER",
+  "country": "Cameroon"
+}
+
+### Test - Duplicate Phone (should fail)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "unique@example.com",
+  "phone": "+237123456789",
+  "password": "Password123",
+  "name": "Duplicate Test",
+  "role": "FARMER",
+  "country": "Cameroon"
+}
