@@ -1,0 +1,49 @@
+{
+  "common": {
+    "appName": "AgriConnect Afrique",
+    "welcome": "Bienvenue",
+    "login": "Connexion",
+    "register": "S'inscrire",
+    "logout": "Déconnexion",
+    "search": "Rechercher",
+    "filter": "Filtrer",
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
+    "loading": "Chargement...",
+    "error": "Une erreur s'est produite"
+  },
+  "home": {
+    "title": "AgriConnect Afrique",
+    "subtitle": "Plateforme panafricaine de marché agricole et d'extension numérique",
+    "marketplace": "Marché",
+    "marketplaceDesc": "Connecter directement les agriculteurs aux acheteurs à travers l'Afrique",
+    "aiAssistant": "Assistant IA",
+    "aiAssistantDesc": "Obtenez des conseils agricoles dans votre langue locale",
+    "mobileFirst": "Mobile d'abord",
+    "mobileFirstDesc": "Fonctionne hors ligne et sur des connexions à faible bande passante"
+  },
+  "navigation": {
+    "home": "Accueil",
+    "marketplace": "Marché",
+    "products": "Produits",
+    "orders": "Commandes",
+    "chat": "Assistant IA",
+    "profile": "Profil",
+    "settings": "Paramètres"
+  },
+  "marketplace": {
+    "title": "Marché",
+    "categories": "Catégories",
+    "allProducts": "Tous les produits",
+    "addProduct": "Ajouter un produit",
+    "productDetails": "Détails du produit",
+    "seller": "Vendeur",
+    "price": "Prix",
+    "quantity": "Quantité",
+    "location": "Localisation",
+    "addToCart": "Ajouter au panier",
+    "buyNow": "Acheter maintenant"
+  }
+}

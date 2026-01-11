@@ -1,0 +1,49 @@
+{
+  "common": {
+    "appName": "AgriConnect Afrika",
+    "welcome": "Karibu",
+    "login": "Ingia",
+    "register": "Jisajili",
+    "logout": "Toka",
+    "search": "Tafuta",
+    "filter": "Chuja",
+    "save": "Hifadhi",
+    "cancel": "Ghairi",
+    "delete": "Futa",
+    "edit": "Hariri",
+    "loading": "Inapakia...",
+    "error": "Kosa limetokea"
+  },
+  "home": {
+    "title": "AgriConnect Afrika",
+    "subtitle": "Jukwaa la Soko la Kilimo na Ugani wa Kidijitali kwa Afrika nzima",
+    "marketplace": "Soko",
+    "marketplaceDesc": "Unganisha wakulima moja kwa moja na wanunuzi katika Afrika nzima",
+    "aiAssistant": "Msaidizi wa AI",
+    "aiAssistantDesc": "Pata ushauri wa kilimo kwa lugha yako ya asili",
+    "mobileFirst": "Simu Kwanza",
+    "mobileFirstDesc": "Inafanya kazi bila mtandao na kwenye miunganisho ya bandwidth ya chini"
+  },
+  "navigation": {
+    "home": "Nyumbani",
+    "marketplace": "Soko",
+    "products": "Bidhaa",
+    "orders": "Maagizo",
+    "chat": "Msaidizi wa AI",
+    "profile": "Wasifu",
+    "settings": "Mipangilio"
+  },
+  "marketplace": {
+    "title": "Soko",
+    "categories": "Kategoria",
+    "allProducts": "Bidhaa Zote",
+    "addProduct": "Ongeza Bidhaa",
+    "productDetails": "Maelezo ya Bidhaa",
+    "seller": "Muuzaji",
+    "price": "Bei",
+    "quantity": "Kiasi",
+    "location": "Mahali",
+    "addToCart": "Ongeza kwenye Kikapu",
+    "buyNow": "Nunua Sasa"
+  }
+}

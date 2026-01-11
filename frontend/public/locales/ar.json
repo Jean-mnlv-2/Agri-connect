@@ -1,0 +1,49 @@
+{
+  "common": {
+    "appName": "أجري كونيكت أفريقيا",
+    "welcome": "مرحباً",
+    "login": "تسجيل الدخول",
+    "register": "التسجيل",
+    "logout": "تسجيل الخروج",
+    "search": "بحث",
+    "filter": "تصفية",
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "loading": "جاري التحميل...",
+    "error": "حدث خطأ"
+  },
+  "home": {
+    "title": "أجري كونيكت أفريقيا",
+    "subtitle": "منصة السوق الزراعي الأفريقي والإرشاد الرقمي",
+    "marketplace": "السوق",
+    "marketplaceDesc": "ربط المزارعين مباشرة بالمشترين في جميع أنحاء أفريقيا",
+    "aiAssistant": "مساعد الذكاء الاصطناعي",
+    "aiAssistantDesc": "احصل على نصائح زراعية بلغتك المحلية",
+    "mobileFirst": "الهاتف أولاً",
+    "mobileFirstDesc": "يعمل دون اتصال وعلى اتصالات منخفضة النطاق الترددي"
+  },
+  "navigation": {
+    "home": "الرئيسية",
+    "marketplace": "السوق",
+    "products": "المنتجات",
+    "orders": "الطلبات",
+    "chat": "مساعد الذكاء الاصطناعي",
+    "profile": "الملف الشخصي",
+    "settings": "الإعدادات"
+  },
+  "marketplace": {
+    "title": "السوق",
+    "categories": "الفئات",
+    "allProducts": "جميع المنتجات",
+    "addProduct": "إضافة منتج",
+    "productDetails": "تفاصيل المنتج",
+    "seller": "البائع",
+    "price": "السعر",
+    "quantity": "الكمية",
+    "location": "الموقع",
+    "addToCart": "إضافة إلى السلة",
+    "buyNow": "اشتر الآن"
+  }
+}
